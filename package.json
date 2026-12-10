@@ -1,0 +1,20 @@
+{
+  "name": "rugby-nutricion-encuesta",
+  "version": "1.0.0",
+  "description": "Web app de encuesta de nutrición deportiva juvenil (rugby y deportes) con 3 vistas: /encuesta, /admin y /presentacion",
+  "main": "src/server.js",
+  "scripts": {
+    "build": "node -e \"console.log('Build listo: HTML/CSS/JS puro + Express + SQLite')\"",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

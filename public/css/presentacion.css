@@ -1,0 +1,958 @@
+/* ==========================================================================
+   PRESENTACION.CSS — Ventana 3 (/presentacion) Portada Unificada TV / Horizontal
+   Todas las 4 escenas integradas en una sola pantalla clara y proporcionada.
+   ========================================================================== */
+
+.pres-body {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabecera superior compacta con título dinámico tipo slideshow */
+.pres-topbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 0.55rem 1.25rem;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--sky-100);
+  z-index: 20;
+}
+
+.pres-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.pres-ball-icon {
+  font-size: 1.55rem;
+  flex-shrink: 0;
+}
+
+.pres-cta-title {
+  font-size: clamp(1.15rem, 2.25vw, 1.95rem);
+  color: var(--sky-700);
+  min-height: 1.35em;
+  justify-content: flex-start;
+  line-height: 1.15;
+}
+
+.pres-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.icon-ctrl-btn {
+  border: 2px solid var(--border-color);
+  background: #ffffff;
+  color: var(--text-main);
+  border-radius: var(--radius-pill);
+  padding: 0.35rem 0.78rem;
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.icon-ctrl-btn:hover {
+  border-color: var(--sky-500);
+  color: var(--sky-700);
+  background: var(--sky-50);
+}
+
+/* Escenario principal consolidado (Portada 4-en-1) */
+.pres-stage {
+  flex: 1;
+  min-height: 0;
+  padding: 0.7rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.empty-stage {
+  margin: auto;
+  padding: 2rem 3rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--sky-700);
+}
+
+.portada-grid {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1620px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 1.38fr) minmax(0, 0.62fr);
+  gap: 0.75rem;
+}
+
+.panel-characters {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 0.75rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, var(--sky-50) 100%);
+}
+
+.panel-ranking {
+  grid-column: 1;
+  grid-row: 2;
+  padding: 0.68rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panel-questions {
+  display: none;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.panel-head h2 {
+  font-size: clamp(0.95rem, 1.3vw, 1.18rem);
+  color: var(--sky-700);
+}
+
+.panel-title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.tier-chip {
+  padding: 0.22rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 0.95vw, 0.88rem);
+  color: #ffffff;
+}
+
+.tier-elite {
+  background: linear-gradient(135deg, var(--lime-500), var(--sky-500));
+}
+
+.tier-medio {
+  background: linear-gradient(135deg, var(--sky-500), var(--orange-400));
+}
+
+.tier-bajo {
+  background: linear-gradient(135deg, #fb923c, #ef4444);
+}
+
+.tier-esperando {
+  background: var(--sky-100);
+  color: var(--sky-700);
+}
+
+/* === 2 JÓVENES LADO A LADO (TAMAÑO REDUCIDO Y COMPARATIVO) === */
+.dual-athletes-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.athlete-card {
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-color);
+  padding: 0.5rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.athlete-correct {
+  background: linear-gradient(180deg, #ffffff 0%, var(--lime-50) 100%);
+  border-color: var(--lime-300);
+}
+
+.athlete-incorrect {
+  background: linear-gradient(180deg, #ffffff 0%, var(--orange-50) 100%);
+  border-color: var(--orange-300);
+}
+
+.athlete-card-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.athlete-card-head .badge {
+  font-size: clamp(0.7rem, 0.88vw, 0.8rem);
+  padding: 0.2rem 0.55rem;
+}
+
+.athlete-pct {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.45vw, 1.35rem);
+}
+
+.pct-correct {
+  color: var(--lime-700);
+}
+
+.pct-incorrect {
+  color: var(--orange-600);
+}
+
+.athlete-svg-wrap {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0.1rem 0;
+}
+
+/* Escenario moderno para las ilustraciones deportivas editoriales */
+.pro-athlete-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 245px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.pro-halo {
+  position: absolute;
+  width: min(215px, 68%);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pro-halo-elite {
+  background: radial-gradient(
+    circle,
+    rgba(132, 204, 22, 0.28) 0%,
+    rgba(14, 165, 233, 0.16) 48%,
+    rgba(255, 255, 255, 0) 74%
+  );
+  animation: proHaloPulse 2.6s ease-in-out infinite;
+}
+
+.pro-halo-fatigued {
+  background: radial-gradient(
+    circle,
+    rgba(251, 146, 60, 0.22) 0%,
+    rgba(148, 163, 184, 0.18) 52%,
+    rgba(255, 255, 255, 0) 74%
+  );
+}
+
+.pro-athlete-img {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  max-height: 238px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  /* Hace invisible el fondo blanco puro (#FFFFFF) integrando la ilustración con la tarjeta */
+  mix-blend-mode: multiply;
+  user-select: none;
+}
+
+.pro-motion-elite .pro-athlete-img {
+  animation: proSprintFloat 2.4s ease-in-out infinite;
+}
+
+.pro-motion-mid .pro-athlete-img {
+  animation: proSprintFloat 3.2s ease-in-out infinite;
+}
+
+.pro-motion-tired .pro-athlete-img {
+  animation: proTiredBreath 3.4s ease-in-out infinite;
+}
+
+@keyframes proHaloPulse {
+  0%, 100% { transform: scale(0.95); }
+  50% { transform: scale(1.07); }
+}
+
+@keyframes proSprintFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-6px) scale(1.018); }
+}
+
+@keyframes proTiredBreath {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  50% { transform: translateY(3px) scaleY(0.988); }
+}
+
+/* Etiquetas HUD deportivas limpias */
+.pro-hud-pill {
+  position: absolute;
+  z-index: 2;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: clamp(0.7rem, 0.88vw, 0.8rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+}
+
+.hud-left-top {
+  left: 4%;
+  top: 10%;
+}
+
+.hud-right-top {
+  right: 4%;
+  top: 10%;
+}
+
+.hud-left-bottom {
+  left: 4%;
+  bottom: 12%;
+}
+
+.hud-right-bottom {
+  right: 4%;
+  bottom: 12%;
+}
+
+.hud-pill-elite {
+  background: rgba(236, 252, 203, 0.94);
+  border: 1.5px solid #65a30d;
+  color: #3f6212;
+}
+
+.hud-pill-sky {
+  background: rgba(224, 242, 254, 0.94);
+  border: 1.5px solid #0284c7;
+  color: #0369a1;
+}
+
+.hud-pill-water {
+  background: rgba(224, 242, 254, 0.94);
+  border: 1.5px solid #0ea5e9;
+  color: #0369a1;
+}
+
+.hud-pill-alert {
+  background: rgba(254, 242, 242, 0.94);
+  border: 1.5px solid #ef4444;
+  color: #b91c1c;
+}
+
+.hud-pill-warn {
+  background: rgba(255, 247, 237, 0.94);
+  border: 1.5px solid #f97316;
+  color: #c2410c;
+}
+
+/* Bloque de atributos dedicado debajo de cada personaje (GANA vs PIERDE) */
+.athlete-attrs-box {
+  width: 100%;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 14px;
+  padding: 0.45rem 0.55rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border: 1.5px solid var(--border-color);
+}
+
+.attrs-gain {
+  border-color: var(--lime-300);
+}
+
+.attrs-loss {
+  border-color: var(--orange-300);
+}
+
+.athlete-attrs-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(0.68rem, 0.84vw, 0.78rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.title-gain {
+  color: var(--lime-700);
+}
+
+.title-loss {
+  color: var(--orange-600);
+}
+
+.athlete-attrs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.34rem 0.55rem;
+}
+
+.arcade-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  transition: opacity 0.3s ease;
+}
+
+.arcade-bar-row.is-zero {
+  opacity: 0.48;
+}
+
+.arcade-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem;
+  font-weight: 800;
+  font-size: clamp(0.68rem, 0.82vw, 0.78rem);
+}
+
+.arcade-bar-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.weight-mini {
+  color: var(--text-muted);
+  font-size: 0.82em;
+}
+
+.mini-pill {
+  padding: 0.06rem 0.38rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: #f1f5f9;
+  color: var(--text-main);
+  flex-shrink: 0;
+}
+
+.mini-pill-zero {
+  background: #f1f5f9;
+  color: var(--text-muted);
+}
+
+.badge-loss {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Animaciones SVG de ambos personajes */
+.athlete-body-group {
+  transform-origin: 200px 235px;
+}
+
+.state-elite .athlete-body-group {
+  animation: athleteJump 1.8s ease-in-out infinite;
+}
+
+.state-medio .athlete-body-group {
+  animation: athleteJog 2.2s ease-in-out infinite;
+}
+
+.state-bajo .athlete-body-group {
+  animation: athleteTired 3.1s ease-in-out infinite;
+}
+
+.aura-ring {
+  transform-origin: 200px 202px;
+  animation: auraPulse 2.1s ease-in-out infinite;
+}
+
+.spark-flicker {
+  animation: sparkBlink 1.35s ease-in-out infinite;
+}
+
+.sweat-drop {
+  animation: dropFall 1.8s ease-in infinite;
+}
+
+.dizzy-spin {
+  transform-origin: 200px 72px;
+  animation: spinGentle 4.5s linear infinite;
+}
+
+.zzz-float {
+  animation: zzzRise 2.4s ease-in-out infinite;
+}
+
+@keyframes athleteJump {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  45% { transform: translateY(-13px) scale(1.03); }
+}
+
+@keyframes athleteJog {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
+}
+
+@keyframes athleteTired {
+  0%, 100% { transform: translateY(5px) rotate(-2deg); }
+  50% { transform: translateY(10px) rotate(2deg); }
+}
+
+@keyframes auraPulse {
+  0%, 100% { transform: scale(0.97); opacity: 0.78; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes sparkBlink {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes dropFall {
+  0% { transform: translateY(0px); opacity: 0.95; }
+  85% { transform: translateY(16px); opacity: 0.8; }
+  100% { transform: translateY(22px); opacity: 0; }
+}
+
+@keyframes spinGentle {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes zzzRise {
+  0%, 100% { transform: translate(0, 0); opacity: 0.45; }
+  50% { transform: translate(5px, -8px); opacity: 1; }
+}
+
+/* Track tipo barra de videojuego */
+.arcade-track {
+  position: relative;
+  height: 11px;
+  border-radius: var(--radius-pill);
+  background: #e2e8f0;
+  overflow: hidden;
+  border: 1.5px solid #ffffff;
+  box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+
+.arcade-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 11%,
+    rgba(255, 255, 255, 0.45) 11%,
+    rgba(255, 255, 255, 0.45) 12.5%
+  );
+  pointer-events: none;
+}
+
+.arcade-track-sm {
+  height: 10px;
+}
+
+.arcade-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* === RANKING DE ATRIBUTOS + MENSAJE NUTRICIONAL (FILA INFERIOR) === */
+.ranking-bottom-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.55fr 0.95fr;
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+.ranking-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 0.65rem;
+  align-content: center;
+}
+
+.rank-row {
+  display: grid;
+  grid-template-columns: 30px 1fr 44px;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1.5px solid var(--border-color);
+}
+
+.rank-row.rank-1 {
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+
+.rank-pos {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--sky-700);
+}
+
+.rank-mid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.rank-mid-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: clamp(0.73rem, 0.88vw, 0.83rem);
+}
+
+.rank-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.rank-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rank-pct {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+  color: var(--sky-700);
+  text-align: right;
+}
+
+.edu-box {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: linear-gradient(135deg, #ffffff, var(--lime-50));
+  border: 1.5px solid var(--lime-300);
+  border-radius: var(--radius-md);
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.edu-box-title {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  color: var(--lime-700);
+}
+
+.edu-message {
+  font-size: clamp(0.73rem, 0.88vw, 0.83rem);
+  color: var(--text-secondary);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tips-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.tip-pill {
+  background: #ffffff;
+  border-left: 4px solid var(--orange-400);
+  border-radius: 9px;
+  padding: 0.32rem 0.52rem;
+  font-size: clamp(0.7rem, 0.82vw, 0.78rem);
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+/* === GRÁFICAS POR PREGUNTA CON PELOTA DE RUGBY (3x2 COMPACTO) === */
+.q-pager {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mini-nav-btn {
+  border: 1.5px solid var(--border-color);
+  background: #ffffff;
+  color: var(--sky-700);
+  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.mini-nav-btn:hover {
+  background: var(--sky-50);
+  border-color: var(--sky-500);
+}
+
+.rugby-bars-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+}
+
+.rugby-q-bar-card {
+  background: var(--bg-soft);
+  border: 1.5px solid var(--border-color);
+  border-radius: 14px;
+  padding: 0.45rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-height: 0;
+}
+
+.rugby-q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.q-attr-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--sky-700);
+}
+
+.q-resp-count {
+  color: var(--text-muted);
+}
+
+.q-resp-count strong {
+  color: var(--sky-700);
+  font-size: 0.82rem;
+}
+
+.rugby-q-text {
+  font-weight: 800;
+  font-size: clamp(0.72rem, 0.86vw, 0.82rem);
+  color: var(--text-main);
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rugby-track {
+  position: relative;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--sky-100);
+  margin: 0.15rem 0.4rem 0.05rem 0;
+}
+
+.rugby-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rugby-ball-marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
+}
+
+/* === BARRA INFERIOR COMPACTA (PARTICIPANTES, JUGADORES, PADRES, NIVEL) === */
+.pres-bottombar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.42rem 1.15rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 2px solid var(--sky-100);
+}
+
+.bottom-live-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.live-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--lime-100);
+  color: var(--lime-700);
+  font-weight: 800;
+  font-size: 0.76rem;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime-500);
+  box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.65);
+  animation: livePing 1.8s infinite;
+}
+
+@keyframes livePing {
+  0% { box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(132, 204, 22, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(132, 204, 22, 0); }
+}
+
+.bottom-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-soft);
+  border: 1.5px solid var(--border-color);
+}
+
+.bottom-metric-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.bottom-metric-val {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1;
+}
+
+.val-total { color: var(--text-main); }
+.val-sky { color: var(--sky-600); }
+.val-orange { color: var(--orange-500); }
+.val-lime { color: var(--lime-600); }
+
+.bottom-right-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.join-pill {
+  padding: 0.24rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--orange-400), var(--orange-500));
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+.sync-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+/* Adaptación para pantallas medianas o teléfonos apaisados */
+@media (max-width: 1024px) {
+  .pres-body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+  .pres-stage {
+    overflow: visible;
+  }
+  .portada-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .panel-characters,
+  .panel-ranking {
+    grid-column: 1;
+    grid-row: auto;
+    overflow: visible;
+  }
+  .ranking-bottom-body {
+    grid-template-columns: 1fr;
+  }
+  .rugby-bars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+  .pro-athlete-stage,
+  .pro-athlete-img {
+    max-height: 195px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dual-athletes-grid,
+  .athlete-attrs-grid,
+  .ranking-list,
+  .rugby-bars-grid {
+    grid-template-columns: 1fr;
+  }
+}

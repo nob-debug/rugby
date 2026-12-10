@@ -1,0 +1,128 @@
+/* ==========================================================================
+   ENVIVO.CSS — Estilos específicos de la página alterna /envivo (Tipo Kahoot)
+   Extiende presentacion.css para el bloque inferior de Pregunta Activa.
+   ========================================================================== */
+
+.envivo-question-panel {
+  grid-column: 1;
+  grid-row: 2;
+  padding: 0.7rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, var(--sky-50) 65%, var(--lime-50) 100%);
+  border: 2px solid var(--sky-300);
+}
+
+.live-q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.live-q-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.live-q-prompt {
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, 1.65vw, 1.48rem);
+  color: var(--text-main);
+  line-height: 1.22;
+  flex-shrink: 0;
+}
+
+.live-options-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.48rem 0.7rem;
+  align-content: center;
+}
+
+.live-option-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  min-height: 0;
+}
+
+.live-option-letter {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.letter-0 { background: var(--sky-500); }
+.letter-1 { background: var(--lime-600); }
+.letter-2 { background: var(--orange-500); }
+.letter-3 { background: #0284c7; }
+
+.live-option-text {
+  font-weight: 800;
+  font-size: clamp(0.82rem, 1.05vw, 0.98rem);
+  color: var(--text-main);
+  line-height: 1.22;
+}
+
+/* Pantalla de espera en el bloque inferior */
+.live-waiting-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1rem;
+}
+
+.live-waiting-box h2 {
+  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+  color: var(--sky-700);
+}
+
+.live-waiting-box p {
+  font-size: clamp(0.88rem, 1.15vw, 1.05rem);
+  font-weight: 700;
+  color: var(--text-secondary);
+  max-width: 68ch;
+}
+
+.live-vote-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--orange-100);
+  color: var(--orange-600);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 760px) {
+  .live-options-grid {
+    grid-template-columns: 1fr;
+  }
+}

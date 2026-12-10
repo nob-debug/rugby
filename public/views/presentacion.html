@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Presentación en Vivo — Nutrición Deportiva Juvenil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/presentacion.css" />
+  </head>
+  <body class="rugby-field-bg pres-body">
+    <!-- Cabecera compacta con título dinámico tipo slideshow -->
+    <header class="pres-topbar">
+      <div class="pres-brand">
+        <span class="pres-ball-icon" aria-hidden="true">🏉</span>
+        <h1 class="pres-cta-title cta-slideshow">
+          <span id="pres-cta-phrase">¿Sabés alimentar a un campeón?</span>
+        </h1>
+      </div>
+
+      <div class="pres-controls">
+        <button type="button" id="btn-toggle-auto" class="icon-ctrl-btn hidden" title="Pausar/Reanudar rotación de preguntas">
+          ⏸ Pausar preguntas
+        </button>
+        <button type="button" id="btn-fullscreen" class="icon-ctrl-btn" title="Pantalla completa (F)">
+          ⛶ Pantalla completa
+        </button>
+      </div>
+    </header>
+
+    <!-- Portada unificada con las 4 secciones juntas -->
+    <main id="pres-stage" class="pres-stage" aria-live="polite"></main>
+
+    <!-- Barra inferior compacta con Participantes en vivo, Jugadores, Padres y Nivel del Personaje -->
+    <footer class="pres-bottombar">
+      <div class="bottom-live-group">
+        <span class="live-chip">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="live-status">EN VIVO</span>
+        </span>
+
+        <div class="bottom-metric">
+          <span class="bottom-metric-label">Participantes en vivo</span>
+          <strong id="stat-total" class="bottom-metric-val val-total">0</strong>
+        </div>
+
+        <div class="bottom-metric">
+          <span class="bottom-metric-label">🏉 Jugadores/as</span>
+          <strong id="stat-jugadores" class="bottom-metric-val val-sky">0</strong>
+        </div>
+
+        <div class="bottom-metric">
+          <span class="bottom-metric-label">📣 Padres / Madres</span>
+          <strong id="stat-padres" class="bottom-metric-val val-orange">0</strong>
+        </div>
+
+        <div class="bottom-metric">
+          <span class="bottom-metric-label">⚡ Nivel del Personaje</span>
+          <strong id="stat-nivel" class="bottom-metric-val val-lime">0%</strong>
+        </div>
+      </div>
+
+      <div class="bottom-right-group">
+        <span class="join-pill">📱 <span id="join-url">/encuesta</span></span>
+        <span id="last-sync" class="sync-label">Cada 5s</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/presentacion/main.js"></script>
+  </body>
+</html>
