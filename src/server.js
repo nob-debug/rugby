@@ -3,13 +3,14 @@
  * Escucha en 0.0.0.0 para aceptar conexiones desde cualquier PC o teléfono en la misma red Wi-Fi.
  */
 const env = require('./config/env');
+const { initDb, closeDb } = require('./db/connection');
 const { initSchema } = require('./db/schema');
 const { seedQuestionsIfEmpty } = require('./db/seed');
-const { closeDb } = require('./db/connection');
 const { createApp } = require('./app');
 const { getLanIpv4 } = require('./utils/network');
 
-function bootstrap() {
+async function bootstrap() {
+  await initDb();
   initSchema();
   seedQuestionsIfEmpty();
 
@@ -54,4 +55,7 @@ function bootstrap() {
   process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
 }
 
-bootstrap();
+bootstrap().catch((err) => {
+  console.error('[FATAL] No se pudo iniciar el servidor:', err);
+  process.exit(1);
+});
