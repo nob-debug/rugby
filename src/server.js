@@ -14,28 +14,33 @@ function bootstrap() {
   seedQuestionsIfEmpty();
 
   const app = createApp();
-  const server = app.listen(env.PORT, env.HOST, () => {
+  const onListening = () => {
     const lanIp = getLanIpv4();
     console.log('======================================================');
     console.log('  Encuesta de Nutrición Deportiva Juvenil (Rugby)     ');
     console.log('======================================================');
-    console.log(`  Local:              http://localhost:${env.PORT}`);
-    if (lanIp) {
-      console.log(`  Red Wi-Fi (LAN):    http://${lanIp}:${env.PORT}`);
-      console.log(`  -> Encuesta (QR):   http://${lanIp}:${env.PORT}/encuesta`);
-      console.log(`  -> Admin:           http://${lanIp}:${env.PORT}/admin`);
-      console.log(`  -> Presentación:    http://${lanIp}:${env.PORT}/presentacion`);
-      console.log(`  -> Modo En Vivo:    http://${lanIp}:${env.PORT}/envivo`);
-      console.log(`  -> Control Julio:   http://${lanIp}:${env.PORT}/julio`);
-    } else {
-      console.log(`  Encuesta (móvil):   http://localhost:${env.PORT}/encuesta`);
-      console.log(`  Admin:              http://localhost:${env.PORT}/admin`);
-      console.log(`  Presentación (TV):  http://localhost:${env.PORT}/presentacion`);
-      console.log(`  Modo En Vivo (TV):  http://localhost:${env.PORT}/envivo`);
-      console.log(`  Control Julio:      http://localhost:${env.PORT}/julio`);
+    console.log(`  Escuchando en PORT: ${env.PORT}`);
+    if (typeof env.PORT === 'number') {
+      console.log(`  Local:              http://localhost:${env.PORT}`);
+      if (lanIp) {
+        console.log(`  Red Wi-Fi (LAN):    http://${lanIp}:${env.PORT}`);
+        console.log(`  -> Encuesta (QR):   http://${lanIp}:${env.PORT}/encuesta`);
+        console.log(`  -> Admin:           http://${lanIp}:${env.PORT}/admin`);
+        console.log(`  -> Presentación:    http://${lanIp}:${env.PORT}/presentacion`);
+        console.log(`  -> Modo En Vivo:    http://${lanIp}:${env.PORT}/envivo`);
+        console.log(`  -> Control Julio:   http://${lanIp}:${env.PORT}/julio`);
+      }
     }
     console.log('======================================================');
-  });
+  };
+
+  // En producción (Hostinger/Passenger/LiteSpeed) sin HOST explícito o con socket, usar app.listen(PORT)
+  const useSingleArgListen =
+    typeof env.PORT === 'string' || (env.IS_PROD && !env.HAS_EXPLICIT_HOST);
+
+  const server = useSingleArgListen
+    ? app.listen(env.PORT, onListening)
+    : app.listen(env.PORT, env.HOST, onListening);
 
   const gracefulShutdown = (signal) => {
     console.log(`\n[SERVER] Recibida señal ${signal}, cerrando servidor...`);

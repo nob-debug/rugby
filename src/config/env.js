@@ -7,9 +7,14 @@ require('dotenv').config();
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
 
+const rawPort = process.env.PORT;
+const parsedPort = rawPort ? Number(rawPort) : 3000;
+
 const env = {
   HOST: process.env.HOST || '0.0.0.0',
-  PORT: Number(process.env.PORT) || 3000,
+  HAS_EXPLICIT_HOST: Boolean(process.env.HOST),
+  // Soporta puerto numérico y también Unix socket / named pipe (usado por Passenger/LiteSpeed en Hostinger)
+  PORT: Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : rawPort || 3000,
   NODE_ENV: process.env.NODE_ENV || 'development',
   ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'Tosco2026',
   SESSION_SECRET: process.env.SESSION_SECRET || 'dev-rugby-nutricion-secret-cambiar-en-prod',

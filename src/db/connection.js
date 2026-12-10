@@ -16,7 +16,12 @@ function getDb() {
     }
 
     dbInstance = new Database(env.DB_PATH);
-    dbInstance.pragma('journal_mode = WAL');
+    try {
+      dbInstance.pragma('journal_mode = WAL');
+    } catch {
+      // En algunos hostings compartidos (NFS), WAL no está soportado; usar modo estándar DELETE
+      dbInstance.pragma('journal_mode = DELETE');
+    }
     dbInstance.pragma('foreign_keys = ON');
     dbInstance.pragma('busy_timeout = 5000');
   }
