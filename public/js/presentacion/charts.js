@@ -146,3 +146,55 @@ export function renderRankingRows(ranking) {
     })
     .join('');
 }
+
+/**
+ * Cinta de noticias continua (estilo noticiero deportivo) con el mensaje educativo
+ * y los consejos nutricionales del grupo en loop infinito sin saltos.
+ */
+export function renderNutritionTicker(global, hasData) {
+  const items = [];
+  if (global?.mensajeEducativo) {
+    items.push(global.mensajeEducativo);
+  }
+
+  if (global?.consejosPrioritarios?.length > 0) {
+    for (const c of global.consejosPrioritarios) {
+      items.push(c.consejo);
+    }
+  } else if (hasData) {
+    items.push(
+      '¡Gran trabajo! Sostengan buenos carbohidratos, proteínas variadas, agua constante y 8-9 horas de sueño.'
+    );
+  } else {
+    items.push(
+      'Escaneá el QR y participá en /encuesta para ver en vivo los consejos nutricionales del equipo.'
+    );
+  }
+
+  const totalChars = items.join('   ').length;
+  // Velocidad constante y legible estilo zócalo de TV deportiva
+  const durationSec = Math.max(24, Math.min(75, Math.round(totalChars / 8.5)));
+
+  const groupHtml = items
+    .map(
+      (text) => `
+      <span class="nutri-ticker-item">
+        <span class="nutri-ticker-sep" aria-hidden="true">🏉</span>
+        <span>${escapeHtml(text)}</span>
+      </span>
+    `
+    )
+    .join('');
+
+  return `
+    <div class="nutri-ticker" role="marquee" aria-label="Consejos nutricionales del equipo">
+      <div class="nutri-ticker-label">🥗 TIPS</div>
+      <div class="nutri-ticker-viewport">
+        <div class="nutri-ticker-track" style="animation-duration: ${durationSec}s;">
+          <div class="nutri-ticker-group">${groupHtml}</div>
+          <div class="nutri-ticker-group" aria-hidden="true">${groupHtml}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}

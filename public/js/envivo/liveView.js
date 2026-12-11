@@ -10,7 +10,11 @@
 import { escapeHtml } from '../shared/api.js';
 import { attributeIconSvg } from '../shared/rugbyIcons.js';
 import { renderCorrectAthleteSvg, renderIncorrectAthleteSvg } from '../presentacion/characterSvg.js';
-import { renderCharacterAttributeBars, renderRankingRows } from '../presentacion/charts.js';
+import {
+  renderCharacterAttributeBars,
+  renderRankingRows,
+  renderNutritionTicker,
+} from '../presentacion/charts.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -61,18 +65,6 @@ function renderBottomLiveSlot(tvState) {
   }
 
   if (estado === 'finalizada') {
-    const tipsToShow =
-      global.consejosPrioritarios.length > 0
-        ? global.consejosPrioritarios.slice(0, 2)
-        : [
-            {
-              color: '#84CC16',
-              consejo: hasData
-                ? '¡Excelente charla! Sostengan buenos carbohidratos, proteínas variadas, agua constante y 8-9 horas de sueño.'
-                : 'Charla finalizada.',
-            },
-          ];
-
     return `
       <section class="card panel-ranking animate-slide-up">
         <div class="panel-head">
@@ -85,21 +77,7 @@ function renderBottomLiveSlot(tvState) {
             ${renderRankingRows(ranking)}
           </div>
 
-          <div class="edu-box">
-            <div class="edu-box-title">🥗 Mensaje Nutricional</div>
-            <p class="edu-message">${escapeHtml(global.mensajeEducativo)}</p>
-            <div class="tips-stack">
-              ${tipsToShow
-                .map(
-                  (t) => `
-                <div class="tip-pill" style="border-left-color: ${t.color};">
-                  ${escapeHtml(t.consejo)}
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-          </div>
+          ${renderNutritionTicker(global, hasData)}
         </div>
       </section>
     `;

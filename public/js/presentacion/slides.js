@@ -11,6 +11,7 @@ import {
   renderCharacterAttributeBars,
   renderQuestionRugbyBars,
   renderRankingRows,
+  renderNutritionTicker,
 } from './charts.js';
 
 export function renderConsolidatedPortada(stageEl, { summary, questionPage = 0, onPrevPage, onNextPage }) {
@@ -25,18 +26,6 @@ export function renderConsolidatedPortada(stageEl, { summary, questionPage = 0, 
   const incorrectPct = hasData ? Math.max(0, 100 - global.puntajePonderado) : 0;
 
   const { html: qBarsHtml, pageNumber, totalPages } = renderQuestionRugbyBars(preguntas, questionPage);
-
-  const tipsToShow =
-    global.consejosPrioritarios.length > 0
-      ? global.consejosPrioritarios.slice(0, 2)
-      : [
-          {
-            color: '#84CC16',
-            consejo: hasData
-              ? '¡Gran trabajo! Sostengan buenos carbohidratos, proteínas variadas, agua constante y 8-9 horas de sueño.'
-              : 'Cuando entren las primeras respuestas aparecerán aquí los consejos nutricionales clave del grupo.',
-          },
-        ];
 
   stageEl.innerHTML = `
     <div class="portada-grid">
@@ -96,7 +85,7 @@ export function renderConsolidatedPortada(stageEl, { summary, questionPage = 0, 
         </div>
       </section>
 
-      <!-- FILA INFERIOR: RANKING DE ATRIBUTOS + MENSAJE Y CONSEJOS -->
+      <!-- FILA INFERIOR: RANKING DE ATRIBUTOS A ANCHO COMPLETO + CINTA DE NOTICIAS NUTRICIONAL -->
       <section class="card panel-ranking">
         <div class="panel-head">
           <h2>🏆 Ranking de Atributos</h2>
@@ -108,21 +97,7 @@ export function renderConsolidatedPortada(stageEl, { summary, questionPage = 0, 
             ${renderRankingRows(ranking)}
           </div>
 
-          <div class="edu-box">
-            <div class="edu-box-title">🥗 Mensaje Nutricional</div>
-            <p class="edu-message">${escapeHtml(global.mensajeEducativo)}</p>
-            <div class="tips-stack">
-              ${tipsToShow
-                .map(
-                  (t) => `
-                <div class="tip-pill" style="border-left-color: ${t.color};">
-                  ${escapeHtml(t.consejo)}
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-          </div>
+          ${renderNutritionTicker(global, hasData)}
         </div>
       </section>
 
