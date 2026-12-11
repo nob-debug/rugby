@@ -149,6 +149,23 @@
   flex-wrap: wrap;
 }
 
+.panel-title-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.exhaustion-chip {
+  padding: 0.22rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 0.95vw, 0.88rem);
+  background: linear-gradient(135deg, var(--orange-100), #fee2e2);
+  color: #c2410c;
+  border: 1.5px solid var(--orange-300);
+}
+
 .tier-chip {
   padding: 0.22rem 0.75rem;
   border-radius: var(--radius-pill);

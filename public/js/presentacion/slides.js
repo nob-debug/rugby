@@ -33,8 +33,11 @@ export function renderConsolidatedPortada(stageEl, { summary, questionPage = 0, 
       <section class="card panel-characters">
         <div class="panel-head">
           <div class="panel-title-wrap">
-            <h2>⚡ Impacto de la Alimentación en la Cancha</h2>
-            <span class="tier-chip tier-${global.nivel}">${escapeHtml(global.tituloNivel)}</span>
+            <div class="panel-title-left">
+              <h2>⚡ Impacto de la Alimentación en la Cancha</h2>
+              <span class="tier-chip tier-${global.nivel}">${escapeHtml(global.tituloNivel)}</span>
+            </div>
+            <span class="exhaustion-chip">⚠️ Evitemos el agotamiento deportivo</span>
           </div>
         </div>
 
